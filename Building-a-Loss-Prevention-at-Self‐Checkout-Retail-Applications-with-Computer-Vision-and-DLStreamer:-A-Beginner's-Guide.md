@@ -37,4 +37,28 @@ EfficientNet is a deep learning model used for image classification. Instead of 
 
 But recognizing things in a video is only part of the puzzle. The next step is figuring out how to run these models efficiently, especially when you're dealing with real-time video feeds. That’s where DLStreamer comes in.
 
+# Setting Up the Models
+
+Before we jump into running DLStreamer pipelines, we need to make sure the required AI models are downloaded and ready to use. In our project, we use:
+
+* **YOLOv8** for object detection
+
+* **EfficientNet** for image classification
+
+These models have been converted to OpenVINO format so they can run efficiently on Intel hardware using DLStreamer.
+
+To make setup easier, the repository includes a `Makefile` with a target that will download both models automatically.
+
+## Step 1: Download the Models
+
+From the root of the repository, simply run:
+
+```
+make download-models
+```
+This command will execute the script located at `download_models/downloadModels.sh`, which pulls the pre-converted models into the appropriate directory structure so they're ready to be used in the pipeline.
+
+
+
+
 
