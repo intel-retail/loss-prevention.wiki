@@ -66,7 +66,16 @@ This is where DLStreamercomes into play.
 
 DLStreamer is an open-source framework developed by Intel to simplify and accelerate the deployment of deep learning pipelines. It's built on top of GStreamer, a multimedia framework widely used for handling video and audio streams. What DLStreamer adds is a set of smart plugins that can handle AI inference, video decoding, tracking, post-processing, and more.
 
+DLStreamer pipelines are built using GStreamer commands that define how video flows through a series of processing elements—from decoding the input, running inference, to publishing metadata.
 
+Let's take a look at a real example and break it down step by step:
+
+```
+gst-launch-1.0 http://example.com/video.mp4 ! decodebin ! \
+gvadetect ame=detection model=models/object_detection/yolov5s/FP16-INT8/yolov5s.xml \
+model-proc=models/object_detection/yolov5s/yolov5s.json threshold=.5 device=CPU !
+```
+This pipeline uses `gst-launch-1.0` to stream a video from a URL (http://example.com/video.mp4), decode the video using `decodebin`, and then run object detection on each frame using the `gvadetect` element. The detection model used is a YOLOv5s network in OpenVINO format, specified by the .xml file, along with a model processing configuration (`model-proc.json`) that defines how to interpret the model inputs and outputs. The pipeline filters detections based on a confidence threshold of 0.5 and runs inference on the CPU. This setup allows for real-time object detection directly from an online video source using DLStreamer.
 
 
 
