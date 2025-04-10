@@ -1,3 +1,5 @@
+![Image](https://github.com/user-attachments/assets/9de4536f-7b82-4820-b110-dc5c34b333e8)
+
 # Introduction:
 
 Computer vision is changing the way we interact with the world. But beyond the buzzwords, what does it actually take to bring a vision-based system to life? And how can developers start building real-world applications without reinventing the wheel?
@@ -149,6 +151,7 @@ docker ps
 make down
 ```
 
+![](https://github.com/intel-retail/loss-prevention/blob/main/grafana.jpg)
 
 
 
