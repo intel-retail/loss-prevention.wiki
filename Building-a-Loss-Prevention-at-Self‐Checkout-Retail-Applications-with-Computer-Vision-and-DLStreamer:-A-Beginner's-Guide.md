@@ -77,6 +77,65 @@ model-proc=models/object_detection/yolov5s/yolov5s.json threshold=.5 device=CPU 
 ```
 This pipeline uses `gst-launch-1.0` to stream a video from a URL (http://example.com/video.mp4), decode the video using `decodebin`, and then run object detection on each frame using the `gvadetect` element. The detection model used is a YOLOv5s network in OpenVINO format, specified by the .xml file, along with a model processing configuration (`model-proc.json`) that defines how to interpret the model inputs and outputs. The pipeline filters detections based on a confidence threshold of 0.5 and runs inference on the CPU. This setup allows for real-time object detection directly from an online video source using DLStreamer.
 
+We have build a more complex pipeline using region of interest, classification and MQTT to publish inference metadata:
+
+🔗 [https://github.com/intel-retail/loss-prevention/blob/main/src/pipelines/yolov8s_roi.sh](https://github.com/intel-retail/loss-prevention/blob/main/src/pipelines/yolov8s_roi.sh) 
+
+
+# Extracting Inference Metadata
+
+Once an object detection model runs on a video frame, it produces valuable metadata such as the type of object detected, where it is in the frame, and how confident the model is. But to make this useful for real-world applications, we need a way to access that metadata outside of the video pipeline.
+
+This is where `gvametapublish` comes in. It's a DLStreamer element that allows you to publish inference results to external systems, and one of the most useful publishing methods is MQTT.
+
+Here's a simplified version of how it works:
+
+```
+gvametapublish method=mqtt address=localhost:1883 topic=event/detection mqtt-client-id=yolopipeline
+```
+In this example:
+
+* `method=mqtt` tells gvametapublish to use MQTT as the transport.
+* `address` is the address of your MQTT broker (local or cloud-based).
+* `topic` defines where the metadata will be published.
+* `mqtt-client-id` is a unique ID for the pipeline instance.
+
+Once enabled, every detection result is published as a JSON message to the specified MQTT topic.
+
+## Build your Business Application
+
+This setup allows you to decouple the computer vision pipeline from the decision-making logic. For example:
+
+* Count how many people entered a certain area.
+* flag suspicious behavior, like picking up an item but not placing it in the basket.
+
+You can write a lightweight MQTT subscriber in Python or any language with MQTT support, and trigger custom logic based on the incoming metadata.
+
+For reference, we have provided a business logic application that receives data from MQTT and track which item is in each region of interest. As well as flag suspicious behavior when an item is in the bagging area and gets removed:
+
+🔗 [https://github.com/intel-retail/loss-prevention/blob/main/src/app/loss_prevention.py](https://github.com/intel-retail/loss-prevention/blob/main/src/app/loss_prevention.py)
+
+# Try It Yourself
+
+To run the Loss prevention application, follow these simple steps:
+
+## Step 1: Clone the repository
+
+```
+git clone https://github.com/intel-retail/loss-prevention.git
+```
+
+## Step 2: Navigate to the folder and run the following command:
+```
+cd loss-prevention
+```
+```
+RTSP=1 make run-demo
+```
+
+
+
+
 
 
 
