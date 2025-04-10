@@ -58,6 +58,18 @@ make download-models
 ```
 This command will execute the script located at `download_models/downloadModels.sh`, which pulls the pre-converted models into the appropriate directory structure so they're ready to be used in the pipeline.
 
+# Running AI Models Efficiently with DLStreamer
+
+Once you have a trained model like YOLO or EfficientNet, the next big question is: how do you actually run it in a real application, especially one that needs to process video in real time?
+
+This is where DLStreamercomes into play.
+
+DLStreamer is an open-source framework developed by Intel to simplify and accelerate the deployment of deep learning pipelines. It's built on top of GStreamer, a multimedia framework widely used for handling video and audio streams. What DLStreamer adds is a set of smart plugins that can handle AI inference, video decoding, tracking, post-processing, and more.
+
+
+
+
+
 
 
 
