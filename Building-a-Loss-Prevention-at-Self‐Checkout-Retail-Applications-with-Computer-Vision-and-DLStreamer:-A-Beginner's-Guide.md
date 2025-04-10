@@ -29,11 +29,11 @@ To make this possible, deep learning plays a key role. Deep learning models, esp
 
 Two of the most popular types of models used in computer vision are:
 
-## YOLO (You Only Look Once):
+## YOLO (You Only Look Once)
 
 YOLO is an open-source object detection model that can detect and locate multiple objects in a single image very quickly. It draws bounding boxes around things like people, bags, or products and labels them with a class name and confidence score. YOLO is perfect for real-time applications because it's both fast and accurate.
 
-## EfficientNet:
+## EfficientNet
 
 EfficientNet is a deep learning model used for image classification. Instead of detecting where an object is, it's used to determine what the object is. For example, it can take an image of a product and classify it as a "soda bottle" or "water bottle" with high accuracy. It's called "efficient" because it delivers strong results without needing a ton of computing power.
 
