@@ -125,7 +125,7 @@ To run the Loss prevention application, follow these simple steps:
 git clone https://github.com/intel-retail/loss-prevention.git
 ```
 
-## Step 2: Navigate to the folder and run the following command:
+## Step 2: Navigate to the folder and run the following command
 ```
 cd loss-prevention
 ```
@@ -133,10 +133,21 @@ cd loss-prevention
 RTSP=1 make run-demo
 ```
 
+## Step 3: Open Grafana Dashboard
 
+🔗 [Grafana](http://127.0.0.1:3000/d/ce428u65d0irkf/loss-prevention?from=now-6h&to=now&timezone=browser&refresh=2s)
 
+## Step 4: Analyze the Running Containers
 
+```
+docker ps
+```
 
+## Step 5: Stop the App
+
+```
+make down
+```
 
 
 
